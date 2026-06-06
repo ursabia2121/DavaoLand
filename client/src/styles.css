@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-950: #0f1a14;
+  --color-brand-900: #1b3022;
+  --color-brand-800: #243b2c;
+  --color-brand-700: #2f4d3a;
+  --color-brand-600: #3a5d49;
+  --color-brand-100: #e6ede8;
+  --color-brand-50: #f4f7f5;
+  --color-accent-700: #9a8059;
+  --color-accent-600: #b89b72;
+  --color-accent-500: #c4a97f;
+  --color-accent-400: #d4bc96;
+  --color-accent-100: #f5efe3;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --text-base: 1rem;
+  --text-base--line-height: 1.6;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.5;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.4;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 1.35;
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: 1.25;
+  --text-4xl: 2.25rem;
+  --text-4xl--line-height: 1.2;
+  --shadow-soft: 0 10px 30px -12px rgba(27, 48, 34, 0.18);
+  --shadow-nav: 0 4px 24px -6px rgba(27, 48, 34, 0.12);
+}
+
+:root {
+  color-scheme: light;
+  --brand-primary: #1b3022;
+  --brand-accent: #b89b72;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+html {
+  font-size: 100%;
+  font-family: var(--font-sans);
+}
+
+body {
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.006em;
+  color: #334155;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Inherit Inter across interactive UI */
+button,
+input,
+select,
+textarea,
+label {
+  font-family: inherit;
+}
+
+strong,
+b {
+  font-weight: 600;
+}
+
+@media (min-width: 640px) {
+  body {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+}
+
+h1,
+.type-h1 {
+  font-family: inherit;
+  font-size: var(--text-2xl);
+  line-height: var(--text-2xl--line-height);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--color-brand-950);
+}
+
+h2,
+.type-h2 {
+  font-family: inherit;
+  font-size: var(--text-xl);
+  line-height: var(--text-xl--line-height);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-brand-950);
+}
+
+h3,
+.type-h3 {
+  font-family: inherit;
+  font-size: var(--text-lg);
+  line-height: var(--text-lg--line-height);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--color-brand-900);
+}
+
+h4,
+.type-h4 {
+  font-family: inherit;
+  font-size: var(--text-base);
+  line-height: var(--text-base--line-height);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--color-brand-900);
+}
+
+p,
+.type-body {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: 400;
+}
+
+.type-lead {
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+  font-weight: 400;
+  color: #64748b;
+}
+
+.type-label {
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: #475569;
+}
+
+@media (min-width: 640px) {
+  .type-lead {
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+  }
+}
+
+.type-small,
+small {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+@media (min-width: 640px) {
+  h1,
+  .type-h1 {
+    font-size: var(--text-3xl);
+    line-height: var(--text-3xl--line-height);
+  }
+}
+
+/* Property listing cards — compact, consistent type scale */
+.listing-card {
+  font-family: inherit;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  font-weight: 400;
+}
+
+@media (min-width: 640px) {
+  .listing-card {
+    font-size: 0.8125rem;
+    line-height: 1.45;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--brand-accent) 85%, white);
+  outline-offset: 2px;
+}
+
+.leaflet-div-icon.property-browse-map-pin {
+  background: transparent !important;
+  border: none !important;
+}
+
+.property-browse-popup .leaflet-popup-content-wrapper {
+  border-radius: 0.75rem;
+  padding: 0;
+  box-shadow:
+    0 10px 40px -10px rgba(27, 48, 34, 0.22),
+    0 0 0 1px rgba(27, 48, 34, 0.08);
+}
+
+.property-browse-popup .leaflet-popup-content {
+  margin: 0.75rem 0.875rem;
+  line-height: 1.5;
+  font-size: var(--text-sm);
+}
+
+.property-browse-popup .leaflet-popup-tip-container {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-on-scroll {
+    animation: reveal-up 0.55s ease-out both;
+  }
+
+  @keyframes reveal-up {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
